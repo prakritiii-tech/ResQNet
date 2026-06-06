@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ResQNet</title>
+
+  <!-- LEAFLET CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- CUSTOM CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>🚑 ResQNet</h1>
+
+    <div class="nav-buttons">
+      <button onclick="show('home')">Home</button>
+      <button onclick="show('login')">Login</button>
+      <button onclick="show('register')">Register</button>
+      <button onclick="show('report')">Report</button>
+      <button onclick="show('hospitals')">Hospitals</button>
+      <button onclick="show('reports')">Reports</button>
+      <button onclick="show('dashboard')">Dashboard</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+<section id="home" class="section active">
+
+  <div class="home-container">
+
+    <div class="home-left">
+
+      <h1>🚑 ResQNet</h1>
+
+      <h3>
+        Emergency Crowd Rescue & Hospital Response System
+      </h3>
+
+      <p>
+        ResQNet is a real-time emergency platform designed to instantly report accidents,
+        share live location, and connect nearby hospitals for faster medical response.
+        It helps reduce emergency response time and improves coordination between users
+        and medical services to save lives.
+      </p>
+
+      <button onclick="show('report')">
+        🚨 Report Accident
+      </button>
+
+    </div>
+
+    <div class="home-right">
+
+      <img 
+        src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=80"
+        alt="Emergency Medical Team"
+      />
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- REGISTER -->
+  <section id="register" class="section">
+    <div class="card">
+      <h2>Register</h2>
+      <input type="text" id="rname" placeholder="Name">
+      <input type="email" id="remail" placeholder="Email">
+      <input type="password" id="rpass" placeholder="Password">
+      <button onclick="register()">Register</button>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="section">
+    <div class="card">
+      <h2>Login</h2>
+      <input type="email" id="lemail" placeholder="Email">
+      <input type="password" id="lpass" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="section">
+    <div class="card">
+      <h2>Report Accident</h2>
+
+      <textarea id="desc" placeholder="Description"></textarea>
+
+      <select id="severity">
+        <option value="">Select Severity</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="Critical">Critical</option>
+      </select>
+
+      <input type="text" id="lat" placeholder="Latitude">
+      <input type="text" id="lng" placeholder="Longitude">
+      <input type="file" id="img">
+
+      <button onclick="reportAccident()">Submit Report</button>
+    </div>
+  </section>
+
+  <!-- HOSPITALS -->
+  <section id="hospitals" class="section">
+
+    <div class="card">
+      <h2>Add Hospital</h2>
+
+      <input type="text" id="hname" placeholder="Hospital Name">
+      <input type="email" id="hemail" placeholder="Email">
+      <input type="text" id="hloc" placeholder="Location">
+
+      <button onclick="addHospital()">Add Hospital</button>
+    </div>
+
+    <div id="hospitalList" class="grid"></div>
+
+  </section>
+
+  <!-- REPORTS -->
+  <section id="reports" class="section">
+
+    <div class="dash-nav">
+      <h2>Accident Reports</h2>
+    </div>
+
+    <button onclick="loadReports()">Refresh Reports</button>
+
+    <div id="reportList" class="grid"></div>
+
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section">
+
+    <div class="dash-nav">
+      <h2>Hospital Dashboard</h2>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+      <div class="card">
+        <h3>Total Reports</h3>
+        <p id="totalReports">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Critical Cases</h3>
+        <p id="criticalCases">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Hospitals</h3>
+        <p id="totalHospitals">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Alerts Sent</h3>
+        <p id="alerts">0</p>
+      </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="dashboard-charts">
+
+      <div class="pie-chart-card">
+        <canvas id="severityPie"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Accident Trends</h3>
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Hospitals</h3>
+        <canvas id="hospitalChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="leaderboard-card">
+      <h2>🏆 Hospital Leaderboard</h2>
+      <div id="leaderboard"></div>
+    </div>
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+  </section>
+
+  <!-- SCRIPTS -->
+   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.6.1/dist/socket.io.min.js"></script>
+
+
+  <!-- LAST LINE before </body> -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
